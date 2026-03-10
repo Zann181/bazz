@@ -1,60 +1,175 @@
-# Bazz
-cd /home/motaz/faust_projects
-./sintetizador/bazz/apps/tr/scripts/run_full.sh
+# BAZZ
+Modular Real-Time DSP Sequencer and Audio Control System
 
-## Archivos
-- `bazz-main.dsp`: patch principal de Bazz.
-- `run_bazz.sh`: compila y ejecuta Bazz en ALSA.
+BAZZ is a Linux-focused audio engineering project for building and testing real-time DSP workflows.
+It combines a Faust synthesis engine, a C++ control server, and a web UI into a single modular system.
 
-## Como correrlo
-Desde la raiz del proyecto (`/home/motaz/faust_projects`):
+The project is designed for:
 
-```bash
-./sintetizador/bazz/run_bazz.sh
+- Real-time synthesis and sequencing
+- OSC-based control and synchronization
+- Robust DSP/UI integration
+- Runtime monitoring in Linux audio environments
+
+## System Architecture
+
+BAZZ is structured as three cooperating layers:
+
+1. DSP Engine (Faust)
+Implements synthesis modules, sequencer logic, and audio routing.
+
+2. Control Server (C++)
+Handles OSC I/O, route mapping, state synchronization, and HTTP/WebSocket/SSE APIs.
+
+3. Web Interface (Vanilla JS + CSS)
+Provides transport controls, step sequencing, mixer access, and live system status.
+
+```text
+Web UI
+(WebSocket / SSE / HTTP)
+        |
+        v
+TR Control Server (C++)
+State Sync + OSC Routing + Health API
+        |
+        v
+DSP Engine (Faust)
+Synthesis + Sequencer + Mixer
+        |
+        v
+ALSA Audio Output
 ```
 
-El script compila `bazz-main.dsp` y ejecuta automaticamente el binario generado (`bazz-main` o `bazz` segun el wrapper de Faust).
-Por defecto ahora arranca con OSC bidireccional (`xmit=1`, `desthost=127.0.0.1`, `outport=7001`) para facilitar sync con la interfaz TR.
+## Core Capabilities
 
-Opciones utiles:
+### Modular Sequencing
+
+- 16-step pattern sequencing
+- Per-step gate, velocity, accent, and CV lanes
+- Global transport with BPM and play/stop control
+- Multi-track routing into instrument modules
+
+### Real-Time DSP
+
+The Faust engine includes per-voice synthesis and shared mixing/master controls.
+Current voices include:
+
+- Kick
+- HatClosed
+- HatOpen
+- Bubble
+- Cricket
+- Bird
+- Vocal
+- SubBass
+- CatSub
+
+### OSC Control and Synchronization
+
+- Bidirectional OSC communication between server and DSP
+- Runtime route discovery and dynamic mapping
+- Continuous refresh plus periodic full resync to correct drift
+- Single source of truth for UI and DSP state
+
+### Runtime Reliability
+
+- Health endpoints for sync and system telemetry
+- Multi-transport UI layer (`WebSocket`, `SSE`, HTTP fallback)
+- Startup bootstrap + forced snapshot for deterministic UI state
+- Optional real-time scheduling and performance governor helpers
+
+## Quick Start
+
+From this project directory:
 
 ```bash
-# Cambiar herramienta Faust (sin GUI, por ejemplo)
-FAUST_TOOL=faust2alsa ./sintetizador/bazz/run_bazz.sh
-
-# Cambiar dispositivo ALSA
-ALSA_DEVICE=hw:1 ./sintetizador/bazz/run_bazz.sh
-
-# Cambiar puerto OSC
-OSC_PORT=5511 ./sintetizador/bazz/run_bazz.sh
-
-# Subir buffer ALSA para evitar cortes
-DSP_BUFFER=1024 DSP_PERIODS=3 ./sintetizador/bazz/run_bazz.sh
-
-# Forzar modo standalone sin telemetria OSC saliente
-XMIT_MODE=0 ./sintetizador/bazz/run_bazz.sh
+cd /home/motaz/faust_projects/sintetizador/bazz
 ```
 
-## App TR modular (OSC bidireccional)
-
-Nueva app en:
-
-- `sintetizador/bazz/apps/tr`
-
-Build del servidor:
+Run DSP standalone:
 
 ```bash
-./sintetizador/bazz/apps/tr/scripts/build_server.sh
+./run_bazz.sh
 ```
 
-Correr solo servidor TR (espera DSP OSC en `OSC_PORT`):
+Run full stack (DSP + TR server + UI):
 
 ```bash
-./sintetizador/bazz/apps/tr/scripts/run_server.sh
+./apps/tr/scripts/run_full.sh
 ```
 
-Correr stack completo (DSP + servidor TR) recomendado para sincronizacion estable DSP/UI:
+Run server only:
 
 ```bash
-./sintetizador/bazz/apps/tr/scripts/run_full.sh
+./apps/tr/scripts/build_server.sh
+./apps/tr/scripts/run_server.sh
 ```
+
+## Useful Runtime Options
+
+```bash
+# Switch Faust backend
+FAUST_TOOL=faust2alsa ./run_bazz.sh
+
+# Select ALSA device
+ALSA_DEVICE=hw:1 ./run_bazz.sh
+
+# Change OSC input port
+OSC_PORT=5511 ./run_bazz.sh
+
+# Increase audio buffer stability
+DSP_BUFFER=1024 DSP_PERIODS=3 ./run_bazz.sh
+
+# Disable outgoing OSC telemetry
+XMIT_MODE=0 ./run_bazz.sh
+```
+
+## Repository Structure
+
+```text
+bazz/
+├─ bazz-main.dsp
+├─ bazz-main.cpp
+├─ bazz-main.dsp.json
+├─ run_bazz.sh
+├─ BAZZ_TECNICO_ARQUITECTURA_Y_FLUJO.md
+├─ apps/
+│  └─ tr/
+│     ├─ server/
+│     ├─ web/
+│     ├─ scripts/
+│     └─ systemd/
+└─ audio_tools/
+```
+
+## Technology Stack
+
+DSP:
+
+- Faust
+
+Backend:
+
+- C++
+- OSC
+- HTTP/WebSocket/SSE
+
+Frontend:
+
+- JavaScript (modular vanilla)
+- CSS (layered component/theme approach)
+
+System:
+
+- Linux
+- ALSA
+- Optional RT scheduling workflows
+
+## Project Scope
+
+BAZZ is used as a practical platform to study and iterate on:
+
+- Real-time audio software architecture
+- Sequencer and synthesis design
+- DSP-to-UI control consistency
+- Operational behavior under Linux runtime constraints
