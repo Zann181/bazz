@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Bazz TR analysis snapshot every 15s
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=15s
+AccuracySec=1s
+Persistent=true
+Unit=bazz-analysis.service
+
+[Install]
+WantedBy=timers.target

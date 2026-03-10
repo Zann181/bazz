@@ -1,0 +1,25 @@
+[Unit]
+Description=Bazz TR Full Stack (DSP + Web)
+After=network.target sound.target
+Wants=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/faust_projects
+Environment=FAUST_TOOL=faust2alsaconsole
+Environment=ALSA_DEVICE=default
+Environment=OSC_PORT=5510
+Environment=OSC_RECV_PORT=7001
+Environment=HTTP_PORT=8080
+Environment=PIPEWIRE_TAKEOVER=1
+Environment=RT_MODE=1
+Environment=DSP_RTPRIO=70
+Environment=SERVER_RTPRIO=50
+ExecStart=/bin/bash %h/faust_projects/sintetizador/bazz/apps/tr/scripts/run_full.sh
+Restart=always
+RestartSec=2
+LimitRTPRIO=95
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=default.target

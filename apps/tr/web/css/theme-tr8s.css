@@ -1,0 +1,174 @@
+.theme-tr8s {
+  --accent: #9f1010;
+  --accent-soft: #d42929;
+}
+
+.theme-tr8s .topbar,
+.theme-tr8s .panel,
+.theme-tr8s .transport-genre-panel,
+.theme-tr8s .preset-panel,
+.theme-tr8s .level-panel,
+.theme-tr8s .top-tools-dropdown,
+.theme-tr8s .gate-sidebar,
+.theme-tr8s .gate-item,
+.theme-tr8s .level-item,
+.theme-tr8s .gate-switch-track,
+.theme-tr8s .track-block,
+.theme-tr8s .ctrl-block,
+.theme-tr8s .fader,
+.theme-tr8s .sound-toolbar,
+.theme-tr8s .sound-visibility-panel,
+.theme-tr8s .sound-visibility-presets,
+.theme-tr8s .sound-card,
+.theme-tr8s .sound-vis-card,
+.theme-tr8s .sound-vis-item,
+.theme-tr8s .sound-control {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.96), rgba(6, 6, 6, 0.96));
+}
+
+.theme-tr8s .screen-tabs {
+  border-top: 0;
+  background: linear-gradient(180deg, rgba(4, 4, 4, 0), rgba(4, 4, 4, 0.95) 40%, rgba(2, 2, 2, 0.99));
+}
+
+.theme-tr8s .sync-now-btn,
+.theme-tr8s .top-btn,
+.theme-tr8s .top-tools-summary,
+.theme-tr8s .play-btn,
+.theme-tr8s .tab-btn,
+.theme-tr8s .preset-chip,
+.theme-tr8s .track-gate-btn,
+.theme-tr8s .level-toggle-btn,
+.theme-tr8s .sound-view-tab,
+.theme-tr8s .sound-toolbar-btn,
+.theme-tr8s .sound-toggle-btn,
+.theme-tr8s .vocal-key {
+  border: 0 !important;
+  color: #f5e7e7;
+  background: linear-gradient(180deg, #5b0b0b, #2f0909);
+}
+
+.theme-tr8s .sync-now-btn:hover,
+.theme-tr8s .top-btn:hover,
+.theme-tr8s .top-tools-summary:hover,
+.theme-tr8s .play-btn:hover,
+.theme-tr8s .tab-btn:hover,
+.theme-tr8s .preset-chip:hover,
+.theme-tr8s .track-gate-btn:hover,
+.theme-tr8s .level-toggle-btn:hover,
+.theme-tr8s .sound-view-tab:hover,
+.theme-tr8s .sound-toolbar-btn:hover,
+.theme-tr8s .sound-toggle-btn:hover,
+.theme-tr8s .vocal-key:hover {
+  background: linear-gradient(180deg, #781010, #430b0b);
+}
+
+.theme-tr8s .play-btn.active,
+.theme-tr8s .tab-btn.active,
+.theme-tr8s .preset-chip.is-active,
+.theme-tr8s .track-gate-btn.on,
+.theme-tr8s .sound-view-tab.is-active,
+.theme-tr8s .sound-toggle-btn.is-on,
+.theme-tr8s .vocal-key.is-active {
+  border: 0 !important;
+  color: #ffffff;
+  background: linear-gradient(180deg, #c81d1d, #8c1111);
+  box-shadow: 0 0 10px rgba(175, 25, 25, 0.35);
+}
+
+.theme-tr8s .step-btn {
+  border: 0;
+  background: #171717;
+  color: #c4b8b8;
+}
+
+.theme-tr8s .step-btn.on {
+  border: 0;
+  background: linear-gradient(180deg, #b91818, #7c0f0f);
+  color: #fff;
+}
+
+.theme-tr8s .step-btn.playing {
+  box-shadow: 0 0 0 2px rgba(179, 30, 30, 0.45);
+}
+
+.theme-tr8s .step-btn.selected {
+  outline: 2px solid rgba(216, 66, 66, 0.75);
+}
+
+.theme-tr8s .step-led {
+  border: 0;
+  background: #171717;
+}
+
+.theme-tr8s .step-led.active {
+  border: 0;
+  background: #c81d1d;
+}
+
+.theme-tr8s .top-select,
+.theme-tr8s .top-input,
+.theme-tr8s .sound-slot-select,
+.theme-tr8s .sound-preset-name,
+.theme-tr8s .sound-visibility-search {
+  border: 0;
+  background: #101010;
+  color: #f5e7e7;
+}
+
+.theme-tr8s .preset-row-tools,
+.theme-tr8s .sound-section-title {
+  border-top: 0 !important;
+}
+
+.theme-tr8s .range-input,
+.theme-tr8s .vel-slider,
+.theme-tr8s .level-slider,
+.theme-tr8s .sound-mini-slider,
+.theme-tr8s .fader input[type="range"] {
+  accent-color: #b91818;
+}
+
+.theme-tr8s .incoming-command-text,
+.theme-tr8s #midi-last-event,
+.theme-tr8s .midi-corner-monitor {
+  color: #e6c9c9;
+}
+
+.theme-tr8s .sound-vis-track-meta {
+  color: #ffcccc;
+}
+
+.theme-tr8s .midi-corner-monitor {
+  border: 0;
+  background: rgba(8, 8, 8, 0.95);
+}
+
+.theme-tr8s .midi-corner-monitor.is-active {
+  color: #ffd0d0;
+}
+
+.theme-tr8s [data-midi-control-id].midi-mapped {
+  box-shadow: inset 0 0 0 2px rgba(180, 35, 35, 0.5);
+}
+
+.theme-tr8s [data-midi-control-id].midi-map-target {
+  box-shadow: inset 0 0 0 2px rgba(255, 130, 130, 0.5);
+}
+
+.theme-tr8s [data-midi-control-id].midi-mapped::after {
+  color: #ffc9c9;
+}
+
+/* Avoid text overlap on compact genre/state chips: keep a dot marker instead of Cx:yy text. */
+.theme-tr8s .preset-chip[data-midi-control-id].midi-mapped::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffc9c9;
+  top: 4px;
+  right: 4px;
+}

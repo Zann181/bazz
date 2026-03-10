@@ -1,0 +1,125 @@
+.app-shell {
+  width: min(1420px, 100%);
+  margin: 0 auto;
+  padding: var(--sp-3);
+  padding-bottom: calc(var(--sp-3) + 110px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.08), rgba(13, 18, 25, 0.4));
+  box-shadow: var(--shadow-soft);
+}
+
+.status-tools {
+  display: grid;
+  justify-items: end;
+  gap: var(--sp-2);
+}
+
+.brand {
+  margin: 0;
+  letter-spacing: 0.08em;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.brand-sub {
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.screen-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  align-items: center;
+  padding: 10px var(--sp-3) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(59, 76, 97, 0.55);
+  background: linear-gradient(180deg, rgba(9, 14, 20, 0), rgba(9, 14, 20, 0.9) 30%, rgba(9, 14, 20, 0.97));
+  backdrop-filter: blur(6px);
+  z-index: 80;
+}
+
+.main-content {
+  min-height: 70vh;
+  padding-bottom: var(--sp-2);
+}
+
+.screen {
+  display: none;
+  gap: var(--sp-3);
+}
+
+.screen.active {
+  display: grid;
+}
+
+.pattern-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel));
+  box-shadow: var(--shadow-soft), var(--shadow-inset);
+  padding: var(--sp-3);
+}
+
+.panel-grid {
+  min-height: 460px;
+}
+
+@media (max-width: 1199px) {
+  .app-shell {
+    width: min(1120px, 100%);
+    padding: var(--sp-2);
+    padding-bottom: calc(var(--sp-2) + 124px + env(safe-area-inset-bottom));
+  }
+
+  .pattern-layout {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .status-tools {
+    width: 100%;
+    justify-items: start;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+
+  .screen-tabs {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    flex: 1;
+  }
+}

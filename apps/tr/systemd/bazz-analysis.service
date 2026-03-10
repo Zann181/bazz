@@ -1,0 +1,11 @@
+[Unit]
+Description=Bazz TR Analysis Snapshot
+After=bazz-tr.service
+Wants=bazz-tr.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/faust_projects
+Environment=BAZZ_SERVICE_NAME=bazz-tr.service
+Environment=BAZZ_ANALYSIS_DIR=%h/faust_projects/sintetizador/bazz/apps/tr/runtime/analysis
+ExecStart=/bin/bash %h/faust_projects/sintetizador/bazz/apps/tr/scripts/capture_analysis_snapshot.sh

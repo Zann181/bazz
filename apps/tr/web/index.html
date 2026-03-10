@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZANN BAZZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=20260308_0003" />
+  <link rel="stylesheet" href="/css/layout.css?v=20260308_0003" />
+  <link rel="stylesheet" href="/css/components.css?v=20260308_0004" />
+  <link rel="stylesheet" href="/css/theme-tr8s.css?v=20260308_0003" />
+</head>
+<body class="theme-tr8s">
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <h1 class="brand">ZANN BAZZ</h1>
+        <div class="brand-sub">Performance Console</div>
+      </div>
+      <div class="status-tools">
+        <div class="status-line">
+          <div id="status-box" class="status-box">
+            <span id="sync-dot" class="sync-dot sync-pending"></span>
+            <span id="sync-text">Inicializando...</span>
+          </div>
+          <button id="sync-now-btn" class="sync-now-btn" type="button">Sync DSP/UI</button>
+        </div>
+        <div class="status-line command-line">
+          <span class="top-label">RX:</span>
+          <span id="incoming-command-text" class="incoming-command-text">esperando comandos...</span>
+        </div>
+        <div class="status-line system-line">
+          <span class="top-label">SYS:</span>
+          <span id="sys-service" class="metric-chip metric-chip-neutral">SYNC --</span>
+          <span id="sys-cpu" class="metric-chip metric-chip-neutral">CPU --</span>
+          <span id="sys-ram" class="metric-chip metric-chip-neutral">RAM --</span>
+          <span id="sys-swap" class="metric-chip metric-chip-neutral">SWAP --</span>
+          <span id="sys-temp" class="metric-chip metric-chip-neutral">TEMP --</span>
+          <span id="sys-throttle" class="metric-chip metric-chip-neutral">THROTTLE --</span>
+        </div>
+        <div class="status-line peripherals-line">
+          <label class="top-label" for="peripheral-select">Audio:</label>
+          <select id="peripheral-select" class="top-select"></select>
+          <button id="peripheral-refresh-btn" class="top-btn" type="button">Refresh</button>
+          <button id="peripheral-apply-btn" class="top-btn" type="button">Apply</button>
+          <button id="export-cpp-btn" class="top-btn" type="button">Export C++</button>
+        </div>
+        <details class="top-tools-dropdown">
+          <summary class="top-tools-summary">MIDI / EDITAR</summary>
+          <div class="top-tools-content">
+            <div class="status-line midi-line">
+              <span class="top-label">MIDI:</span>
+              <select id="midi-device-select" class="top-select"></select>
+              <button id="midi-refresh-btn" class="top-btn" type="button">Scan MIDI</button>
+              <button id="midi-connect-btn" class="top-btn" type="button">Connect MIDI</button>
+              <button id="midi-map-mode-btn" class="top-btn" type="button">Map Mode OFF</button>
+              <select id="midi-control-select" class="top-select"></select>
+              <button id="midi-learn-btn" class="top-btn" type="button">Learn</button>
+              <span id="midi-last-event" class="incoming-command-text">sin eventos MIDI</span>
+            </div>
+            <div class="status-line midi-map-editor-line">
+              <span class="top-label">Mappings:</span>
+              <select id="midi-map-source-select" class="top-select"></select>
+              <select id="midi-map-target-select" class="top-select"></select>
+              <button id="midi-map-save-btn" class="top-btn" type="button">Save Mapping</button>
+              <button id="midi-map-delete-btn" class="top-btn" type="button">Delete Mapping</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <nav class="screen-tabs" aria-label="Pantallas">
+      <div class="tabs-left">
+        <button class="tab-btn active" data-screen="pattern">Pattern</button>
+        <button class="tab-btn" data-screen="modules">Modules</button>
+      </div>
+      <div id="transport-float-panel" class="tabs-transport"></div>
+    </nav>
+
+    <main class="main-content">
+      <section class="screen active" data-screen="pattern">
+        <div id="transport-panel" class="panel panel-transport"></div>
+        <div class="pattern-layout">
+          <div id="step-grid-panel" class="panel panel-grid"></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="modules">
+        <div id="modules-panel" class="panel panel-sound"></div>
+      </section>
+    </main>
+  </div>
+  <div id="midi-corner-monitor" class="midi-corner-monitor">MIDI idle</div>
+
+  <script type="module" src="/js/app.js?v=20260308_0008"></script>
+</body>
+</html>
